@@ -7,7 +7,7 @@ from fastapi.templating import Jinja2Templates
 from datetime import datetime
 
 from .services.ai_service import analyze
-from .database.db import save_expense,get_all_expenses,stats_expenses,delete_expense,get_expense,update_expense
+from .database.db import save_expense,get_all_expenses,stats_expenses,delete_expense,get_expense,update_expense,get_total_amount,get_catego_amount
 
 
 app = FastAPI()
@@ -111,3 +111,21 @@ def edit_expense(
         "/expenses",
         status_code=303
     )
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard(request: Request):
+    #用database.py里的函数get_all_expense 把从数据库sqlite3里的数据赋到totolmount里
+    totolmount = get_total_amount()
+    category_summary  = get_catego_amount()
+
+    #expenses里的数据送到到expenses.html页面里
+    return templates.TemplateResponse(
+        "dashboard.html",
+        {
+            "request": request,
+            #左边 "expenses" 是模板里使用的变量名，右边 expenses 是 Python 里的变量
+            "totolmount": totolmount,
+             "category_summary": category_summary
+        }
+    ) 
+                                      

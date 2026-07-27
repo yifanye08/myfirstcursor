@@ -152,3 +152,36 @@ def update_expense(expense_id,amount,category,description):
     conn.commit()
     conn.close()
 
+def get_total_amount():
+
+    conn = sqlite3.connect("expense.db")
+    cursor=conn.cursor()
+
+    cursor.execute("""
+        SELECT SUM(amount)
+        FROM expense
+    """)
+
+    result = cursor.fetchone()
+
+    conn.close()
+
+    return result[0] or 0
+
+
+def get_catego_amount():
+    
+    conn = sqlite3.connect("expense.db")
+    cursor=conn.cursor()
+
+    cursor.execute("""
+        SELECT category, SUM(amount)
+        FROM expense
+        GROUP BY category;
+    """)
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    return rows
