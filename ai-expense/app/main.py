@@ -64,12 +64,12 @@ def create_expense(text: str = Form(...)):
         created_at=str(datetime.now().date())
     )
 
-    return {
-        "status": "success",
-        "data": data
-    }
+    return RedirectResponse(
+        "/dashboard",
+        status_code=303
+    )
 
-@app.get("/delete/{expense_id}")
+@app.get("/expenses/{expense_id}/delete")
 def delete(expense_id: int):
 
     delete_expense(expense_id)
@@ -115,17 +115,18 @@ def edit_expense(
 @app.get("/dashboard", response_class=HTMLResponse)
 def dashboard(request: Request):
     #用database.py里的函数get_all_expense 把从数据库sqlite3里的数据赋到totolmount里
-    totolmount = get_total_amount()
+    totolamount = get_total_amount()
     category_summary  = get_catego_amount()
 
-    #expenses里的数据送到到expenses.html页面里
+    #expenses里的数据送到到expenses.html页面里   这个地方大概率是fastapi做的事情
     return templates.TemplateResponse(
         "dashboard.html",
         {
             "request": request,
             #左边 "expenses" 是模板里使用的变量名，右边 expenses 是 Python 里的变量
-            "totolmount": totolmount,
+            "totol_amount": totolamount,
              "category_summary": category_summary
         }
     ) 
+
                                       

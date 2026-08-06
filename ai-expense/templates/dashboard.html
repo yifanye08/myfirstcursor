@@ -2,15 +2,67 @@
 <html>
 
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>dashboard page</title>
 </head>
 
 
 <body>
 <p><a href="/">返回首页</a></p>
-<h1>总消费：</h1>
-<h1>{{totolamount}}元</h1>
-<table border="1">
+<h1>
+    AI Expense Dashboard
+</h1>
+<h2>总消费：
+{{totol_amount}}元
+</h2>
+<form action="/expense" method="post">
+
+    <input
+        type="text"
+        name="text"
+        placeholder="例如：我今天吃饭花了30元"
+        required
+    >
+
+    <button type="submit">
+        添加账单
+    </button>
+
+</form>
+<canvas id="categoryChart"></canvas>
+<script>
+    const labels = [
+    {% for item in category_summary %}
+    "{{ item[0] }}",
+    {% endfor %}
+    ];
+    
+    
+    const data = [
+    {% for item in category_summary %}
+    {{ item[1] }},
+    {% endfor %}
+    ];
+    
+    
+    new Chart(
+    document.getElementById("categoryChart"),
+    {
+        type: "pie",
+    
+        data:{
+            labels: labels,
+    
+            datasets:[
+                {
+                    data:data
+                }
+            ]
+        }
+    });
+    
+    </script>
+<!-- <table border="1">
 
     <tr>
         <th>分类</th>
@@ -36,7 +88,7 @@
     {% endfor %}
     
     
-    </table>
+    </table> -->
     
 </body>
 </html>

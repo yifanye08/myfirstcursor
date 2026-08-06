@@ -77,7 +77,7 @@ def delete_expense(expense_id):
 
     cursor.execute(
         """
-        SELECT FROM expense
+        DELETE FROM expense
         WHERE id = ?
         """,
         (expense_id,)
@@ -185,3 +185,5 @@ def get_catego_amount():
     conn.close()
 
     return rows
+
+
